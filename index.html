@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阿木智能体 - 抖音运营助手</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ========== 顶部品牌栏 ========== -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-logo">🪵</div>
+      <div class="brand-info">
+        <h1 class="brand-name">阿木智能体</h1>
+        <span class="brand-tagline">抖音运营助手</span>
+      </div>
+    </div>
+    <button class="btn-settings" id="btnSettings">⚙️ 设置</button>
+  </header>
+
+  <!-- ========== 主内容区（垂直排列） ========== -->
+  <main class="main-content">
+
+    <!-- 模块 1: 文案提取 -->
+    <section class="module" id="section-extract">
+      <div class="module-header">
+        <span class="module-icon">📋</span>
+        <h2 class="module-title">文案提取</h2>
+      </div>
+      <div class="panel-card">
+        <label class="field-label">粘贴抖音分享文本</label>
+        <textarea class="input-area" id="shareText" placeholder="在此粘贴抖音复制的分享内容...">1.20 EuS:/ :3pm y@t.Rx 07/26 Ai在得罪我的小女儿？过分哦  https://v.douyin.com/E42i3eqBdz0/ 复制此链接，打开Dou音搜索，直接观看视频！</textarea>
+        <button class="btn-primary" id="btnParse">🔍 解析文案</button>
+      </div>
+
+      <div class="panel-card result-card" id="extractResult">
+        <div class="result-grid">
+          <div class="result-item">
+            <span class="result-label">📝 文案</span>
+            <span class="result-value" id="extractedText">Ai在得罪我的小女儿？过分哦</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">🔗 短链接</span>
+            <span class="result-value link" id="extractedLink">https://v.douyin.com/E42i3eqBdz0/</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">👤 作者</span>
+            <span class="result-value muted" id="extractedAuthor">通过扣子工作流获取</span>
+          </div>
+        </div>
+        <div class="result-cover" id="coverPlaceholder">
+          <span>🖼️ 视频封面</span>
+        </div>
+        <div class="result-actions">
+          <button class="btn-secondary">📋 复制文案</button>
+          <button class="btn-secondary" data-scroll="section-rewrite">✏️ 去仿写 ↓</button>
+          <button class="btn-secondary" data-scroll="section-data">📊 查看数据 ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 2: 仿写文案 -->
+    <section class="module" id="section-rewrite">
+      <div class="module-header">
+        <span class="module-icon">✏️</span>
+        <h2 class="module-title">仿写文案</h2>
+      </div>
+      <div class="panel-card">
+        <label class="field-label">原文案</label>
+        <div class="original-text" id="rewriteSource">Ai在得罪我的小女儿？过分哦</div>
+        <button class="btn-text btn-sm">📝 手动编辑</button>
+      </div>
+
+      <div class="panel-card">
+        <label class="field-label">仿写风格</label>
+        <div class="style-group" id="styleGroup">
+          <button class="style-btn" data-style="colloquial">💬 口语化</button>
+          <button class="style-btn active" data-style="marketing">📢 营销型</button>
+          <button class="style-btn" data-style="story">📖 故事型</button>
+          <button class="style-btn" data-style="suspense">❓ 悬念型</button>
+        </div>
+        <button class="btn-primary" id="btnRewrite">✨ 开始仿写</button>
+      </div>
+
+      <div class="panel-card result-card" id="rewriteResult">
+        <div class="rewrite-list">
+          <div class="rewrite-item">
+            <div class="rewrite-badge">版本一</div>
+            <p class="rewrite-text">太敢说了！我女儿一句话让我当场社死，AI的回答绝了…</p>
+            <button class="btn-sm">📋 复制</button>
+          </div>
+          <div class="rewrite-item">
+            <div class="rewrite-badge">版本二</div>
+            <p class="rewrite-text">你以为AI很聪明？先看看它是怎么"得罪"我女儿的…</p>
+            <button class="btn-sm">📋 复制</button>
+          </div>
+          <div class="rewrite-item">
+            <div class="rewrite-badge">版本三</div>
+            <p class="rewrite-text">AI翻车实录：当我女儿问了一个问题，AI的回答让我沉默了…</p>
+            <button class="btn-sm">📋 复制</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 3: 文案审查 -->
+    <section class="module" id="section-review">
+      <div class="module-header">
+        <span class="module-icon">🔍</span>
+        <h2 class="module-title">文案审查</h2>
+      </div>
+      <div class="panel-card">
+        <label class="field-label">待审查文案</label>
+        <textarea class="input-area" id="reviewText" placeholder="输入要审查的文案...">Ai在得罪我的小女儿？过分哦</textarea>
+        <button class="btn-primary" id="btnReview">🔍 开始审查</button>
+      </div>
+
+      <div class="review-columns" id="reviewResult">
+        <div class="panel-card review-left">
+          <h3 class="sub-title">⚠️ 敏感词检测</h3>
+          <div class="sensitive-status safe">
+            <span class="status-icon">✅</span>
+            <span>未命中违禁词</span>
+          </div>
+          <p class="muted">检测词库：广告法违禁词 80 条 + 平台敏感词 120 条</p>
+        </div>
+
+        <div class="panel-card review-right">
+          <h3 class="sub-title">📊 质量评分</h3>
+          <div class="score-display">
+            <div class="score-circle">
+              <span class="score-number">72</span>
+              <span class="score-label">综合评分</span>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="radarChart"></canvas>
+          </div>
+          <div class="suggestion-box">
+            <strong>💡 改进建议</strong>
+            <p>在句末加一句反转或互动引导，比如"结果让我哭笑不得"，可以提升完播率和评论互动。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 4: 数据复盘 -->
+    <section class="module" id="section-data">
+      <div class="module-header">
+        <span class="module-icon">📊</span>
+        <h2 class="module-title">数据复盘</h2>
+      </div>
+      <div class="panel-card">
+        <label class="field-label">输入分享文本 / 短链接</label>
+        <div class="input-row">
+          <input type="text" class="input-text" id="dataUrl" value="https://v.douyin.com/E42i3eqBdz0/">
+          <button class="btn-primary no-mt" id="btnFetchData">📊 获取数据</button>
+        </div>
+      </div>
+
+      <div class="panel-card result-card" id="dataResult">
+        <div class="data-header">
+          <span class="data-author">👤 作者昵称</span>
+          <span class="data-date">📅 2026-06-05</span>
+        </div>
+
+        <div class="metric-cards">
+          <div class="metric-card">
+            <span class="metric-label">▶️ 播放量</span>
+            <span class="metric-value">12.5万</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">❤️ 点赞</span>
+            <span class="metric-value">8,500</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">💬 评论</span>
+            <span class="metric-value">1,200</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">🔄 转发</span>
+            <span class="metric-value">3,400</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">⭐ 收藏</span>
+            <span class="metric-value">2,100</span>
+          </div>
+        </div>
+
+        <div class="derived-metrics">
+          <div class="derived-item">
+            <span class="derived-label">互动率</span>
+            <span class="derived-value">12.2%</span>
+          </div>
+          <div class="derived-item">
+            <span class="derived-label">赞播比</span>
+            <span class="derived-value">6.8%</span>
+          </div>
+          <div class="derived-item">
+            <span class="derived-label">评赞比</span>
+            <span class="derived-value">14.1%</span>
+          </div>
+          <div class="derived-item">
+            <span class="derived-label">转赞比</span>
+            <span class="derived-value">40.0%</span>
+          </div>
+        </div>
+
+        <div class="chart-container large">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel-card" id="historyPanel">
+        <h3 class="sub-title">📋 历史记录</h3>
+        <div class="history-list">
+          <div class="history-item selected">
+            <input type="checkbox" checked>
+            <span class="history-desc">Ai在得罪我的小女儿？</span>
+            <span class="history-author">作者XX</span>
+            <span class="history-plays">12.5万</span>
+            <span class="history-date">2026-06-05</span>
+          </div>
+          <div class="history-item">
+            <input type="checkbox">
+            <span class="history-desc">这个特效也太好用了…</span>
+            <span class="history-author">作者YY</span>
+            <span class="history-plays">8.3万</span>
+            <span class="history-date">2026-06-03</span>
+          </div>
+          <div class="history-item">
+            <input type="checkbox">
+            <span class="history-desc">教你一招搞定视频剪辑…</span>
+            <span class="history-author">作者ZZ</span>
+            <span class="history-plays">56万</span>
+            <span class="history-date">2026-05-28</span>
+          </div>
+        </div>
+        <div class="history-actions">
+          <button class="btn-secondary">📊 对比选中</button>
+          <button class="btn-danger">🗑️ 删除选中</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 5: 流量提醒 -->
+    <section class="module" id="section-alert">
+      <div class="module-header">
+        <span class="module-icon">🔔</span>
+        <h2 class="module-title">流量提醒</h2>
+      </div>
+      <div class="panel-card">
+        <label class="field-label">监控设置</label>
+        <div class="monitor-config">
+          <span>刷新间隔：</span>
+          <select class="input-select" id="monitorInterval">
+            <option value="15">15 分钟</option>
+            <option value="30" selected>30 分钟</option>
+            <option value="60">60 分钟</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="sub-title">正在监控</h3>
+
+        <div class="monitor-item enabled">
+          <div class="monitor-header">
+            <span class="monitor-title">「Ai在得罪我的小女儿？过分哦」</span>
+            <span class="monitor-status on">🔔 已启用</span>
+          </div>
+          <div class="threshold-list">
+            <div class="threshold-row met">
+              <span>播放量 ≥ 100,000</span>
+              <span>当前 128,000</span>
+              <span class="threshold-tag">✅ 已达标</span>
+            </div>
+            <div class="threshold-row unmet">
+              <span>点赞 ≥ 10,000</span>
+              <span>当前 8,500</span>
+              <span class="threshold-tag">⏳ 未达标</span>
+            </div>
+            <div class="threshold-row met">
+              <span>评论 ≥ 500</span>
+              <span>当前 1,200</span>
+              <span class="threshold-tag">✅ 已达标</span>
+            </div>
+          </div>
+          <div class="monitor-actions">
+            <button class="btn-sm">✏️ 编辑阈值</button>
+            <button class="btn-sm btn-outline-danger">🔕 禁用监控</button>
+          </div>
+        </div>
+
+        <div class="monitor-item disabled">
+          <div class="monitor-header">
+            <span class="monitor-title">「这个特效也太好用了…」</span>
+            <span class="monitor-status off">🔕 已禁用</span>
+          </div>
+          <div class="threshold-list">
+            <div class="threshold-row unmet">
+              <span>播放量 ≥ 50,000</span>
+              <span>当前 32,000</span>
+              <span class="threshold-tag">⏳ 未达标</span>
+            </div>
+          </div>
+          <div class="monitor-actions">
+            <button class="btn-sm">✏️ 编辑阈值</button>
+            <button class="btn-sm btn-outline-success">🔔 启用监控</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card" id="alertHistory">
+        <h3 class="sub-title">提醒历史</h3>
+        <div class="alert-list">
+          <div class="alert-item">
+            <span class="alert-time">📅 06-07 14:30</span>
+            <span class="alert-desc">「Ai在得罪…」 播放量达标 (128,000 / 100,000)</span>
+          </div>
+          <div class="alert-item">
+            <span class="alert-time">📅 06-07 14:00</span>
+            <span class="alert-desc">「Ai在得罪…」 评论数达标 (1,200 / 500)</span>
+          </div>
+          <div class="alert-item">
+            <span class="alert-time">📅 06-07 09:00</span>
+            <span class="alert-desc">「Ai在得罪…」 播放量达标 (105,000 / 100,000)</span>
+          </div>
+        </div>
+        <div class="history-actions">
+          <button class="btn-secondary">✅ 全部已读</button>
+          <button class="btn-danger">🗑️ 清除历史</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== 页脚 ========== -->
+  <footer class="footer">
+    <span>阿木智能体 · 抖音运营助手</span>
+  </footer>
+
+  <!-- ========== 设置弹窗 ========== -->
+  <div class="overlay" id="settingsOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>⚙️ 设置</h2>
+        <button class="modal-close" id="btnCloseSettings">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>🔑 DeepSeek API Key</label>
+          <input type="password" class="input-text" id="deepseekKey" placeholder="sk-xxxxxxxxxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label>🔗 扣子工作流 API 地址</label>
+          <input type="text" class="input-text" id="cozeApiUrl" placeholder="https://api.coze.cn/v1/workflow/run">
+        </div>
+        <div class="form-group">
+          <label>🪙 扣子 Token</label>
+          <input type="password" class="input-text" id="cozeToken" placeholder="pat_xxxxxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label>⏱️ 默认监控间隔</label>
+          <select class="input-select">
+            <option value="15">15 分钟</option>
+            <option value="30" selected>30 分钟</option>
+            <option value="60">60 分钟</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>📝 自定义敏感词（一行一个）</label>
+          <textarea class="input-area small" placeholder="限时特价&#10;最后一天&#10;全网最低">限时特价
+最后一天
+全网最低</textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="btnSaveSettings">💾 保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
